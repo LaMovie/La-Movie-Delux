@@ -474,7 +474,7 @@ var SERIE = ['folders', 'drama', 'publicfoldergrid'];
             tipo = 'TV';
         } else if (url.includes('PRE-ESTRENOS')) {
             tipo = 'Copy';
-        } else if (url.includes('pelisflix')) {
+        } else if (url.includes('lamovie.la')) {
             tipo = 'Aux';
         }
 
