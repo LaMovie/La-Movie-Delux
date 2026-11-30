@@ -33,7 +33,7 @@ function construirLista() {
             tipo = 'TV';
         } else if (url.includes('PRE-ESTRENOS')) {
             tipo = 'Copy';
-        } else if (url.includes('pelisflix') || url.includes('lamovie.la')) {
+        } else if (url.includes('lamovie.la')) {
             tipo = 'Aux';
         }
     /* else if (name.includes('🧋') || SERIE.some(keyword => url.includes(keyword))) {
