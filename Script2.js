@@ -198,7 +198,7 @@ document.addEventListener("click", function(event) {
 function Check() {
     var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);   
     const urlDestino = `${'GOOGLE.html'}?texto=${buscador.value}`;
-    var domain = isMobile ? urlDestino : 'https://www.google.com/search?q=site:sololatino.net+' + encodeURIComponent(buscador.value);
+    var domain = isMobile ? urlDestino : 'https://sololatino.net/buscar?q=" + Int.value' + encodeURIComponent(buscador.value);
     
     window.location.href = domain;
     buscador.value = '';
