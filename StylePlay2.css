@@ -168,16 +168,6 @@ background-size: 600% 600%;
     aspect-ratio: 16 / 9;
     border-radius: 10px;
 }
-#X {
-    width: 10vh;
-    border-radius: 50%;
-    position: fixed;
-    left: 40vh;
-    top: 0vh;
-    opacity: .6;
-    transition: 1s ease; 
-    filter: saturate(200%);
-}
 
 /* =========================================================
    NUEVA ANIMACIÓN ÉPICA PARA EL LOGO "X"

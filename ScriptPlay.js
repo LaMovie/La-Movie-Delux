@@ -35,17 +35,7 @@ document.addEventListener('fullscreenchange', function() {
     }
   }
 });
-
-
-
-     window.onload = () => {
-     if (window.innerWidth > window.innerHeight) {
-    X.style.marginLeft = '100vh';
-  } else {
-    X.style.marginLeft = '0vh';
-  }
- }
-
+     
 
   
         // ⚠️ ATENCIÓN
