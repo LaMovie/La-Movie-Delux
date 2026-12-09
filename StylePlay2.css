@@ -75,7 +75,7 @@ background-size: 600% 600%;
 #HH {
     color: gray;
     opacity: .5;
-    margin-left: 8vh;
+    margin: 0 auto;
     font-family: Luckiest Guy, cursive;
     -webkit-text-stroke: .5px #000;    
 }
@@ -624,7 +624,6 @@ footer::-webkit-scrollbar {
     border-top-right-radius: 50px;
     
   &:hover {
-      scale: 1.1;
       filter: hue-rotate(90deg);
   }
 }
