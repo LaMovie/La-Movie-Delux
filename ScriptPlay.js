@@ -655,6 +655,15 @@ Search.onclick = () => {
          Check();
 }
 
+
+     Sug.onclick = () => {
+ PANEL.style.display = 'block';
+ Sug.style.color = 'blue';
+   }
+     Salir.onclick = () => {
+ PANEL.style.display = 'none'; 
+ Sug.style.color = 'gray';      
+   }
        
           // INTENT
 function abrirFuera(urlDestino) {
