@@ -167,9 +167,12 @@ function reproducirDesdeDB(tituloABuscar) {
             // Auto-reproducir capítulo 1
             if (index === 0) boton.onclick();
         });
-    } else {
+        } else {
         Caja.innerHTML = '';
         Iframe.src = formatearEnlace(urlExtraida);
+        if (urlExtraida.includes('solo-latino') && !urlExtraida.includes('drama') && typeof cargarEpisodiosSoloLatino === 'function') {
+            cargarEpisodiosSoloLatino(urlExtraida);
+        }
     }
 }
 
