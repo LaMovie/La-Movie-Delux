@@ -597,9 +597,10 @@ function procesarEnlace(matchedItem) {
     var url = matchedItem.dataset.url;
     var PELICULAS = ['Terror', 'Acción', 'Ficción', 'Comedia', 'Anime'];
 
-    limpiarBuscador();
-    
-  actualizarMetadatosEnlace(NN);
+        limpiarBuscador();
+ actualizarMetadatosEnlace(NN);
+ window.scroll({ top: 0, behavior: "smooth" });
+
       
     if (tipo === 'Copy') {
         window.location.href = `${url}?texto=${encodeURIComponent(tituloLimpio)}`;
