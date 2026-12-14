@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLS Player</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    display: block;
+}
+#estado {
+    position: fixed;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    color: gray;
+    opacity: .5;
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 4px 8px;
+    border-radius: 6px;
+    pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<video id="vid" poster="https://lamovie.github.io/La-Movie-Delux/IMG/lamoviedejoe.jpg" controls autoplay playsinline></video>
+<div id="estado">Cargando...</div>
+
+<script>
+var API_BASE = "https://awesome-stream-link-flow.base44.app/api/public-routes/get-stream?url=";
+var vid = document.getElementById("vid");
+var estadoEl = document.getElementById("estado");
+var hlsActual = null;
+
+function claveStorage(movieUrl) {
+    return "m3u8_" + btoa(encodeURIComponent(movieUrl));
+}
+
+function pedirStreamNuevo(movieUrl) {
+    estadoEl.textContent = "Extrayendo enlace...";
+    return fetch(API_BASE + encodeURIComponent(movieUrl))
+        .then(function(res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+        })
+        .then(function(data) {
+            if (!data.url) throw new Error("Sin enlace .m3u8");
+            localStorage.setItem(claveStorage(movieUrl), data.url);
+            return data.url;
+        });
+}
+
+function cargarEnVideo(movieUrl, streamUrl, yaRenovo) {
+    if (hlsActual) {
+        hlsActual.destroy();
+        hlsActual = null;
+    }
+
+    estadoEl.textContent = "🧋";
+
+    function alFallar() {
+        localStorage.removeItem(claveStorage(movieUrl));
+        if (yaRenovo) {
+            estadoEl.textContent = "No se pudo reproducir el enlace.";
+            return;
+        }
+        pedirStreamNuevo(movieUrl)
+            .then(function(nuevaUrl) {
+                cargarEnVideo(movieUrl, nuevaUrl, true);
+            })
+            .catch(function(err) {
+                estadoEl.textContent = "Error al renovar: " + err.message;
+            });
+    }
+
+    if (Hls.isSupported()) {
+        hlsActual = new Hls();
+        hlsActual.loadSource(streamUrl);
+        hlsActual.attachMedia(vid);
+        hlsActual.on(Hls.Events.ERROR, function(event, data) {
+            if (data && data.fatal) {
+                alFallar();
+            }
+        });
+    } else if (vid.canPlayType("application/vnd.apple.mpegurl")) {
+        vid.src = streamUrl;
+        vid.onerror = alFallar;
+    } else {
+        estadoEl.textContent = "Navegador sin soporte HLS.";
+    }
+}
+
+var params = new URLSearchParams(window.location.search);
+var movieUrl = params.get("src");
+
+if (!movieUrl) {
+    estadoEl.textContent = "Falta el enlace de origen.";
+} else {
+    var guardada = localStorage.getItem(claveStorage(movieUrl));
+    if (guardada) {
+        cargarEnVideo(movieUrl, guardada, false);
+    } else {
+        pedirStreamNuevo(movieUrl)
+            .then(function(nuevaUrl) {
+                cargarEnVideo(movieUrl, nuevaUrl, false);
+            })
+            .catch(function(err) {
+                estadoEl.textContent = "Error: " + err.message;
+            });
+    }
+}
+</script>
+</body>
+</html>
+
+
+
+
+
