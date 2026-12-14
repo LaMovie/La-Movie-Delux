@@ -296,24 +296,11 @@ function cargarSugerencias() {
         let urlCodificada = encodeURIComponent(peli.url);
 
 
-        let accionClick = "";
+                    var tituloEscapado = (peli.titulo || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+            var urlEscapada = (peli.url || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+            var esDriveBool = Boolean(peli.esDrive);
+            var accionClick = `onclick="seleccionarSugerencia('${tituloEscapado}', '${urlEscapada}', ${esDriveBool})"`;
 
-        if (peli.url && peli.url.includes('solo-latino')) {
-            accionClick = `onclick="document.getElementById('I').src='m3u8player.html?src=${encodeURIComponent(peli.url)}'"`;
-        } else if (isMobile) {
-            if (peli.esDrive) {
-                accionClick = `onclick="window.location.href='?titulo=${tituloCodificado}'"`;
-            } else {
-                accionClick = `onclick="window.location.href='${peli.url}'"`;
-            }
-        } else {
-            if (!peli.esDrive) {
-                var ENLACE = peli.url.replace('latino.solo-latino', 'h5.swplayer');
-                accionClick = `onclick="window.location.href='${ENLACE}'"`;
-            } else {
-                accionClick = `onclick="window.location.href='?titulo=${tituloCodificado}'"`;
-            }
-        }
 
         html += `
         <div class="sug-item" ${accionClick}>
@@ -327,6 +314,49 @@ function cargarSugerencias() {
 
     contenedor.innerHTML = html;
 }
+
+  
+  function seleccionarSugerencia(titulo, url, esDrive) {
+    var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    var tituloCodificado = encodeURIComponent(titulo || "");
+
+    if (titulo && typeof actualizarMetadatosEnlace === "function") {
+        actualizarMetadatosEnlace(titulo);
+    }
+
+    if (url && url.includes("solo-latino")) {
+        if (url.includes("drama")) {
+            window.location.href = isMobile ? url : url.replace("latino.solo-latino", "h5.swplayer");
+            return;
+        }
+        var Iframe = document.getElementById("I");
+        if (Iframe) {
+            Iframe.src = "m3u8player.html?src=" + encodeURIComponent(url);
+        }
+        if (typeof cargarEpisodiosSoloLatino === "function") {
+            cargarEpisodiosSoloLatino(url);
+        }
+        window.scroll({ top: 0, behavior: "smooth" });
+        return;
+    }
+
+    if (isMobile) {
+        if (esDrive) {
+            window.location.href = "?titulo=" + tituloCodificado;
+        } else {
+            window.location.href = url;
+        }
+    } else {
+        if (!esDrive && url) {
+            var ENLACE = url.replace("latino.solo-latino", "h5.swplayer");
+            window.location.href = ENLACE;
+        } else {
+            window.location.href = "?titulo=" + tituloCodificado;
+        }
+    }
+}
+
+
 
 // Ejecutar cuando el reproductor termine de cargar
 document.addEventListener('DOMContentLoaded', cargarSugerencias);
