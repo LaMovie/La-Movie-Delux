@@ -701,7 +701,7 @@ Salir.onclick = () => {
     var Iframe = document.getElementById('I');
     if (!Caja || !Iframe || !urlOriginal) return;
 
-    fetch("http://127.0.0.1:5000/get-stream?url=" + encodeURIComponent(urlOriginal))
+    fetch("https://awesome-stream-link-flow.base44.app/api/public-routes/get-stream?url=" + encodeURIComponent(urlOriginal))
         .then(function(res) { return res.json(); })
         .then(function(data) {
             if (!data || !Array.isArray(data.episodios) || data.episodios.length === 0) return;
