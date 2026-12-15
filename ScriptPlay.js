@@ -286,7 +286,7 @@ function cargarSugerencias() {
     let seleccionadas;
 
     if (!isMobile) {
-        seleccionadas = mezcladas.slice(0, 5);
+        seleccionadas = mezcladas.slice(0, 9);
     } else {
         seleccionadas = mezcladas.slice(0, 6);
     }

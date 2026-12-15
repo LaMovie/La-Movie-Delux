@@ -1,13 +1,12 @@
 body {
     margin: 0 auto;
-    max-width: 800px;
     padding-top: 14vh; 
     background: #000;
 }
 header {    
     width: 100%;
-    max-width: 800px; /* Alineamos la cabecera con el límite de tu body */
-    left: 50%; /* Estos dos pasos centran la cabecera fijada */
+    max-width: 800px; 
+    left: 50%; 
     transform: translateX(-50%);
     top: 0; 
     display: flex;
@@ -23,8 +22,8 @@ header {
 #Search {
     color: blue;
     opacity: .5;
-    width: 35px; /* Cambiamos vh por px absolutos para evitar deformaciones */
-    height: 35px; /* Le damos altura igual para que sea un círculo perfecto */
+    width: 35px; 
+    height: 35px; 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -144,13 +143,18 @@ background-size: 600% 600%;
     text-shadow: 0px .1px 0 #001;
 }
 .space {
-    width: 80%;
+    width: 100%;
     color: #ccc;
     opacity :0.3;
+    text-align: center;
     font-family: Luckiest Guy, cursive;
     -webkit-text-stroke: .1px #003;
     text-shadow: 0px .1px 0 #001;
 }
+.space h1 {
+    margin: 0;
+    font-size: clamp(25px, 2.2vw, 28px);
+}    
 #Aux {
     color: #aaa;
     width: 100%;
@@ -533,47 +537,97 @@ footer::-webkit-scrollbar {
 }
 
 @media (min-width: 500px) {
+    body {
+        padding-top: 3vh;
+    }
+    header {
+        position: relative;
+        max-width: 1100px;
+        left: 5vh;
+        transform: none;
+    }
     .I {
-        height: auto; 
-        aspect-ratio: 16 / 9; 
+        height: 60vh;         
+        width: 120vh;
     }
     #Caja {
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    gap: 10px;        
-    width: 90%;
-    margin: 15px auto;
-    overflow-x: auto; 
-    padding: 10px 0;
-    flex-wrap: nowrap;
-    overflow-y: hidden;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 10px;        
+        width: 95%;
+        margin: 15px auto;
+        overflow-x: auto; 
+        padding: 10px 0;
+        flex-wrap: nowrap;
+        overflow-y: hidden;
     }
-
-#Caja::-webkit-scrollbar {
-    height: 8px;   
-    display: block;  
+    #Caja::-webkit-scrollbar {
+        height: 8px;  
+        display: block;  
     }
-
-#Caja::-webkit-scrollbar-track {
-    background: #1e1e1e;  /* Fondo del riel */
-    border-radius: 4px;
+    #Caja::-webkit-scrollbar-track {
+        background: #1e1e1e;
+        border-radius: 4px;
     }
-
-#Caja::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);      
-    border-radius: 4px;
-    border: .1px solid #4f9;
+    #Caja::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);      
+        border-radius: 4px;
+        border: .1px solid #4f9;
     }
-#Chat {
-    width: 70%;
-    margin-left: 32%;           
+    #Chat {
+        width: 70%;
+        margin-left: 32%;           
     }
-#Salir {
-    top: calc(14vh - 28px);
-    left: calc(50% + min(47.5%, 275px) - 45px);
-    right: auto;
-    transform: none;
+    #Salir {
+        top: calc(14vh - 28px);
+        left: calc(50% + min(47.5%, 275px) - 45px);
+        right: auto;
+        transform: none;
+    }
+    #Lista {
+        position: relative;
+    }
+    #ALL {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        align-items: flex-start;
+        gap: 10vh;
+        width: 100%;
+        min-height: 0;
+        padding: 10px 16px;
+        box-sizing: border-box;
+    }
+    #L {
+        flex: 0 0 50%;
+        max-width: 60%;
+        min-width: 0;
+        margin-left: 3vh;
+        margin-top: -5vh;
+        box-sizing: border-box;        
+    }
+    #R {
+        flex: 0 0 50%;
+        max-width: 35%;
+        max-height: 85vh;
+        min-width: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-sizing: border-box;
+        padding-right: 10px;
+    }
+    #R::-webkit-scrollbar {
+        width: 6px;
+    }
+    #R::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+    }
+    #Sugerencias {
+        padding-left: 0 !important;
+        margin-top: 15px !important;
     }
 }
 
