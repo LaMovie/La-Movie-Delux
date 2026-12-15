@@ -548,7 +548,7 @@ footer::-webkit-scrollbar {
     }
     .I {
         height: 60vh;         
-        width: 100%;
+        width: 90%;
     }
     #Caja {
         display: flex;
@@ -592,25 +592,23 @@ footer::-webkit-scrollbar {
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
-        justify-content: space-around;
+        justify-content: space-between;
         align-items: flex-start;
-        gap: 10vh;
+        gap: 20px;
         width: 100%;
         min-height: 0;
         padding: 10px 16px;
         box-sizing: border-box;
     }
     #L {
-        flex: 0 0 50%;
-        max-width: 60%;
+        flex: 0 0 58%;
+        max-width: 58%;
         min-width: 0;
-        margin-left: 3vh;
-        margin-top: -5vh;
         box-sizing: border-box;        
     }
     #R {
-        flex: 0 0 50%;
-        max-width: 35%;
+        flex: 1 1 40%;
+        max-width: 42%;
         max-height: 85vh;
         min-width: 0;
         overflow-y: auto;
