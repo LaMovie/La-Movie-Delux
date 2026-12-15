@@ -548,7 +548,7 @@ footer::-webkit-scrollbar {
     }
     .I {
         height: 60vh;         
-        width: 120vh;
+        width: 100%;
     }
     #Caja {
         display: flex;
