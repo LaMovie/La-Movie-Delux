@@ -628,6 +628,10 @@ footer::-webkit-scrollbar {
         padding-left: 0 !important;
         margin-top: 15px !important;
     }
+    .sug-item img {
+        width: 92%;
+        height: 28vh;
+    }
 }
 
 #Sug {
