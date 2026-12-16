@@ -564,7 +564,7 @@ footer::-webkit-scrollbar {
         transform: none;
     }
     #Lista {
-        position: relative;
+        margin-top: 5vh;
     }
     #ALL {
         display: flex;
