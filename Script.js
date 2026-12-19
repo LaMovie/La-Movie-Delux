@@ -203,32 +203,55 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // INTERCEPTOR GLOBAL INTELIGENTE (Solo actúa si es un enlace de reproducción en PC)
 document.addEventListener('click', (event) => {
-    if (isMobile) return;
+    // if (isMobile) return;
 
     let anchor = event.target.closest('a');
     if (!anchor) return;
 
     // Ignorar enlaces especiales, descargas, menús o elementos con eventos propios
     if (
-        anchor.classList.contains('Down') || 
-        anchor.classList.contains('Not') || 
+        anchor.classList.contains('Down') ||
+        anchor.classList.contains('Not') ||
         anchor.classList.contains('Head') ||
         anchor.closest('#Menu') ||
         anchor.getAttribute('href')?.startsWith('go:')
     ) {
-        return; // Deja que sus propios manejadores procesen la acción
+        return;
     }
 
     let rawUrl = anchor.getAttribute('href') || anchor.href;
+    if (!rawUrl) return;
 
-    // Solo transformar si contiene el dominio objetivo
-    if (rawUrl && rawUrl.includes('latino.solo-latino')) {
+    // Capturar título desde h4, alt de img o texto del enlace
+    var h4 = anchor.querySelector('h4');
+    var h3 = anchor.closest('.Div')?.querySelector('h3');
+    var img = anchor.querySelector('img');
+    var NN = (
+        (h4 && h4.textContent.trim()) ||
+        (h3 && h3.textContent.trim()) ||
+        (img && img.alt && img.alt.trim()) ||
+        anchor.textContent.trim()
+    );
+
+    // Películas ('movie'): redirigen a PLAY2.html en PC y Android
+  if (rawUrl.includes('/movie/')) {
+        event.preventDefault();
+        event.stopPropagation();
+        var transformedURL = `PLAY2.html?titulo=${encodeURIComponent(NN)}&url=${rawUrl}`;
+        window.location.href = transformedURL;
+        return;
+    }
+
+    // Series ('drama'): en Android van a su URL original; en PC se reemplaza el dominio
+    if (rawUrl.includes('/drama/') && !isMobile) {
         event.preventDefault();
         event.stopPropagation();
         var transformedURL = rawUrl.replace('latino.solo-latino', 'h5.swplayer');
         window.location.href = transformedURL;
-    }
-}, true); // UseCapture en true para evaluar antes de que interfieran otros scripts
+        return;
+    }        
+}, true);
+// UseCapture en true para evaluar antes de que interfieran otros scripts
 
 // Manejo de clicks en .Div (Slider)
 Div.forEach(divElement => {
