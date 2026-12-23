@@ -1,5 +1,5 @@
 var PELI  = ['file', 'movie', 'vidyard.com', 'dropbox', 'gallery=open', '.mp4'];
-var SERIE = ['folders', 'drama', 'publicfoldergrid'];
+var SERIE = ['folders', 'drama', 'publicfoldergrid', 'github'];
 
 function construirLista() {
     // Añadimos una propiedad de tipo temporal a los elementos de cada array según su origen
@@ -101,7 +101,7 @@ function procesarEnlace(matchedItem) {
     
     var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     
-    var EXE = ['pcloud', 'share.vidyard', 'folder', 'drama'];
+    var EXE = ['pcloud', 'share.vidyard', 'folder', 'drama', 'github'];
 
     // RECUPERAMOS EL 'tipo' Y 'url' OCULTOS EN EL ELEMENTO
     var tipo = matchedItem.dataset.tipo;
