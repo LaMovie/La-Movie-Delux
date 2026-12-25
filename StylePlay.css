@@ -121,6 +121,7 @@ background-size: 600% 600%;
 }
 #No {
     scale: 130%;
+    z-index: 9999;
     display: none;
     margin: 15vh 15vh;
     position: fixed; 
